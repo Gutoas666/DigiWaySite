@@ -86,16 +86,16 @@ export function Menu(){
                     {menuAbertoContexto && <span className={estilos.rotulo}>Perfil</span>}              
                 </Link>                
 
-                <Link
+                <button
                     className={estilos.item}
-                    to='/'               
+                    onClick={sair}               
                 >
                     <IoIosLogOut 
                         size={28}
                         color='var(--cor-secundaria-clara)'
                     />
                     {menuAbertoContexto && <span className={estilos.rotulo}>Sair</span>}              
-                </Link>
+                </button>
 
             </nav>
         </aside>
