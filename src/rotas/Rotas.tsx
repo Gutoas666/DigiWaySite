@@ -8,9 +8,9 @@ import { Cursos } from "../paginas/Cursos";
 
 export function Rotas() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename="/DigiWaySite">
       <Routes>
- <Route path="/DigiWaySite/" element={< Login/>} />
+        <Route path="/" element={<Login />} />
         <Route path="/usuario" element={<NovoUsuario />} />
 
         <Route path="/principal" element={<Principal />}>
@@ -22,3 +22,4 @@ export function Rotas() {
     </BrowserRouter>
   );
 }
+
