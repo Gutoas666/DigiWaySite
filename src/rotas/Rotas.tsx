@@ -10,7 +10,7 @@ export function Rotas() {
   return (
     <BrowserRouter>
       <Routes>
- <Route path="/DigiWaySite" element={< Login/>} />
+ <Route path="/DigiWaySite/" element={< Login/>} />
         <Route path="/usuario" element={<NovoUsuario />} />
 
         <Route path="/principal" element={<Principal />}>
