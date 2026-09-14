@@ -16,21 +16,6 @@ const cursos: Curso[] = [
     { id: 3, titulo: 'E-mails e Comunicação Digital', categoria: 'Produtividade', nivel: 'Iniciante', duracao: '4 semanas', descricao: 'Domine e-mails, mensagens e organização digital do dia a dia.' },
     { id: 4, titulo: 'Aplicativos de Mensagem', categoria: 'Aplicativos', nivel: 'Iniciante', duracao: '3 semanas', descricao: 'Use WhatsApp e outros apps para se comunicar com facilidade.' },
     { id: 5, titulo: 'Introdução ao Google Workspace', categoria: 'Produtividade', nivel: 'Básico', duracao: '5 semanas', descricao: 'Conheça documentos, planilhas e ferramentas online do Google.' },
-    { id: 6, titulo: 'Trabalhando com Fotos e Imagens', categoria: 'Criatividade', nivel: 'Básico', duracao: '4 semanas', descricao: 'Aprenda a visualizar, editar e organizar imagens com segurança.' },
-    { id: 7, titulo: 'Uso de Redes Sociais', categoria: 'Comunicação', nivel: 'Básico', duracao: '3 semanas', descricao: 'Explore redes sociais de forma consciente e prática.' },
-    { id: 8, titulo: 'Pagamentos Digitais', categoria: 'Financeiro', nivel: 'Básico', duracao: '4 semanas', descricao: 'Entenda pagamentos online, boletos e transações seguras.' },
-    { id: 9, titulo: 'Online Banking para Iniciantes', categoria: 'Financeiro', nivel: 'Básico', duracao: '4 semanas', descricao: 'Aprenda a usar bancos digitais e consultar contas online.' },
-    { id: 10, titulo: 'Segurança para Celular', categoria: 'Segurança', nivel: 'Básico', duracao: '3 semanas', descricao: 'Proteja seu aparelho com senhas, biometria e atualizações.' },
-    { id: 11, titulo: 'Organização de Arquivos', categoria: 'Produtividade', nivel: 'Básico', duracao: '3 semanas', descricao: 'Mantenha documentos e fotos em ordem com boas práticas.' },
-    { id: 12, titulo: 'Introdução à Saúde Digital', categoria: 'Bem-estar', nivel: 'Básico', duracao: '3 semanas', descricao: 'Aprenda a usar informações médicas e agendamentos online.' },
-    { id: 13, titulo: 'Acesso a Serviços Públicos', categoria: 'Cidadania', nivel: 'Básico', duracao: '4 semanas', descricao: 'Descubra como acessar documentos e serviços digitais do governo.' },
-    { id: 14, titulo: 'Uso de Videoconferência', categoria: 'Comunicação', nivel: 'Básico', duracao: '3 semanas', descricao: 'Participe de reuniões online com mais confiança e clareza.' },
-    { id: 15, titulo: 'Como Ler Conteúdo Online', categoria: 'Leitura', nivel: 'Básico', duracao: '3 semanas', descricao: 'Desenvolva hábitos de leitura e interpretação de textos digitais.' },
-    { id: 16, titulo: 'Educação Financeira Digital', categoria: 'Financeiro', nivel: 'Intermediário', duracao: '5 semanas', descricao: 'Aprenda a controlar despesas, contas e compras digitais.' },
-    { id: 17, titulo: 'Introdução à IA para Iniciantes', categoria: 'Tecnologia', nivel: 'Básico', duracao: '4 semanas', descricao: 'Conheça ferramentas de inteligência artificial de forma simples.' },
-    { id: 18, titulo: 'Uso de Assistentes Virtuais', categoria: 'Tecnologia', nivel: 'Básico', duracao: '3 semanas', descricao: 'Descubra como pedir ajuda a assistentes por voz e texto.' },
-    { id: 19, titulo: 'Planejamento de Estudos Online', categoria: 'Aprendizado', nivel: 'Básico', duracao: '4 semanas', descricao: 'Organize sua rotina de estudos com recursos digitais.' },
-    { id: 20, titulo: 'Primeiros Passos com Tablets', categoria: 'Dispositivos', nivel: 'Iniciante', duracao: '4 semanas', descricao: 'Aprenda a usar tablets e aplicativos de forma intuitiva.' },
 ]
 
 export function Cursos() {
