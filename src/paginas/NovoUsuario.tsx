@@ -11,7 +11,6 @@ import { LayoutContexto } from "../contextos/LayoutContexto";
 import { useAutenticacao } from "../hooks/useAutenticacao";
 
 import fundo from "../assets/imagens/estudando.png";
-import logo from "../assets/imagens/image.png";
 
 type FormValues = {
   nome: string;
@@ -134,7 +133,6 @@ export function NovoUsuario() {
       <div>
         <img className={estilos.imagem} src={fundo} alt="Fundo" />
       </div>
-      <img className={estilos.logo} src={logo} alt="Logo" />
 
       <form
         className={estilos.formulario}
