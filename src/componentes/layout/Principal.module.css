@@ -1,35 +1,9 @@
-.gridConteiner {
-  font-family: var(--fonte-logo);
-  background-color: var(--cor-terciaria-fundo);
-  display: grid;
-  min-height: 100vh;
-  gap: 2px;
-  grid-template-columns: 175px 1fr;
-  grid-template-rows: auto 1fr auto;
-  grid-template-areas:
-    "cabecalho cabecalho"
-    "lateral conteudo"
-    "rodape rodape";
-}
+.gridConteiner { font-family: var(--fonte-base); background-color: var(--fundo); display: grid; min-height: 100vh; grid-template-columns: auto 1fr; grid-template-rows: auto 1fr auto; grid-template-areas: "cabecalho cabecalho" "lateral conteudo" "rodape rodape"; }
+.gridConteiner > header { grid-area: cabecalho; }
+.gridConteiner > aside { grid-area: lateral; }
+.conteudo { grid-area: conteudo; min-width: 0; min-height: 0; }
+.gridConteiner > footer { grid-area: rodape; }
 
-header {
-  grid-area: cabecalho;
-  font-family: var(--fonte-logo);
-}
-
-aside {
-  grid-area: lateral;
-  font-family: var(--fonte-logo);
-}
-
-main {
-  grid-area: conteudo;
-  font-family: var(--fonte-logo);
-  min-height: 0;
-}
-
-footer {
-  grid-area: rodape;
-  font-family: var(--fonte-logo);
-  min-height: 0;
+@media (max-width: 720px) {
+  .gridConteiner { grid-template-columns: 1fr; grid-template-areas: "cabecalho" "conteudo" "rodape"; padding-bottom: 72px; }
 }

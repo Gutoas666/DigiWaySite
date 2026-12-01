@@ -1,20 +1,29 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './App.tsx'
 import './global.css'
-import { FirebaseConexao } from './firebase/FirebaseConexao'
 
 const root = document.getElementById('root')
 
-if (root) {
+async function iniciar() {
+  if (!root) {
+    console.error("Elemento 'root' não encontrado no DOM.")
+    return
+  }
 
-  createRoot(root).render(
-    <StrictMode>
-     { <FirebaseConexao /> }  
-      <App />
-    </StrictMode>,
-  )
-
-} else {
-  console.error("Elemento 'root' não encontrado no DOM.");
+  try {
+    // Importação dinâmica: se a configuração do Firebase estiver incompleta,
+    // exibimos um aviso em vez de uma tela em branco.
+    const { default: App } = await import('./App.tsx')
+    createRoot(root).render(
+      <StrictMode>
+        <App />
+      </StrictMode>,
+    )
+  } catch (erro) {
+    console.error(erro)
+    const { ErroInicializacao } = await import('./componentes/ErroInicializacao')
+    createRoot(root).render(<ErroInicializacao mensagem={erro instanceof Error ? erro.message : String(erro)} />)
+  }
 }
+
+void iniciar()

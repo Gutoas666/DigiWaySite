@@ -1,4 +1,5 @@
 :root {
+    /* Paleta oficial DigiWay (idêntica ao App) */
     --cor-primaria-clara: #F0F4FF;
     --cor-primaria-base: #D6E4FF;
     --cor-primaria-escura: #A8CAFF;
@@ -7,14 +8,84 @@
     --cor-secundaria-escura: #1A0F2E;
     --cor-terciaria-erro: #E63946;
     --cor-terciaria-fundo: #FAFBFF;
+    --cor-branco: #FFFFFF;
+    --cor-texto-suave: #5D5570;
+
+    /* Tokens semânticos (trocam no alto contraste) */
+    --fundo: var(--cor-terciaria-fundo);
+    --superficie: var(--cor-branco);
+    --superficie-suave: var(--cor-primaria-clara);
+    --superficie-destaque: var(--cor-primaria-base);
+    --borda: var(--cor-primaria-base);
+    --texto: var(--cor-secundaria-escura);
+    --texto-medio: var(--cor-secundaria-base);
+    --texto-suave: var(--cor-texto-suave);
+    --acento: var(--cor-secundaria-base);
+    --acento-texto: var(--cor-branco);
+    --acento-suave: var(--cor-secundaria-clara);
+    --botao-fundo: var(--cor-primaria-escura);
+    --botao-texto: var(--cor-secundaria-escura);
+    --escuro: var(--cor-secundaria-escura);
+    --escuro-2: var(--cor-secundaria-base);
+    --escuro-texto: var(--cor-primaria-clara);
+    --erro: #C62828;
+    --ok: #248A5B;
+    --ok-fundo: #EAF8F1;
+    --ok-borda: #2D8A62;
+    --aviso: #E6A23C;
+    --aviso-fundo: #FFF3E7;
+    --aviso-borda: #C56B26;
+    --sombra: 0 10px 30px rgba(26, 15, 46, 0.12);
+
     --fonte-base: "Figtree", sans-serif;
     --fonte-logo: "Aldrich", "Merriweather Sans", "Cantarell", sans-serif;
     --tamanho-pequeno: .75rem;
     --tamanho-base1: 1rem;
     --tamanho-base2: 1.3rem;
-    --tamanho-titulo: 2rem; 
+    --tamanho-titulo: 2rem;
     --tamanho-logo1: 3rem;
     --tamanho-logo2: 6rem;
+}
+
+/* ACESSIBILIDADE: tamanho do texto */
+html[data-texto="grande"] { font-size: 116%; }
+html[data-texto="muitoGrande"] { font-size: 132%; }
+
+/* ACESSIBILIDADE: alto contraste */
+html[data-contraste="alto"] {
+    --fundo: #000000;
+    --superficie: #000000;
+    --superficie-suave: #111111;
+    --superficie-destaque: #222222;
+    --borda: #FFFFFF;
+    --texto: #FFFFFF;
+    --texto-medio: #FFFFFF;
+    --texto-suave: #FFFFFF;
+    --acento: #FFFFFF;
+    --acento-texto: #000000;
+    --acento-suave: #FFFFFF;
+    --botao-fundo: #FFFFFF;
+    --botao-texto: #000000;
+    --escuro: #000000;
+    --escuro-2: #FFFFFF;
+    --escuro-texto: #FFFFFF;
+    --erro: #FFB4B4;
+    --ok: #9BFFC8;
+    --ok-fundo: #000000;
+    --ok-borda: #9BFFC8;
+    --aviso: #FFD27A;
+    --aviso-fundo: #000000;
+    --aviso-borda: #FFD27A;
+    --sombra: none;
+}
+
+/* ACESSIBILIDADE: reduzir movimento */
+html[data-movimento="reduzido"] *,
+html[data-movimento="reduzido"] *::before,
+html[data-movimento="reduzido"] *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
 }
 
 * {
@@ -28,7 +99,31 @@ body, input, textarea, button {
     font-size: var(--tamanho-base1);
 }
 
+body {
+    background-color: var(--fundo);
+    color: var(--texto);
+}
+
 h1 {
     font-family: var(--fonte-base);
     font-size: var(--tamanho-titulo);
+}
+
+button { cursor: pointer; }
+
+:focus-visible {
+    outline: 3px solid var(--acento-suave);
+    outline-offset: 2px;
+}
+
+html[data-contraste="alto"] :focus-visible { outline-color: #FFD27A; }
+
+/* Utilitário usado por leitores de tela */
+.somenteLeitor {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }

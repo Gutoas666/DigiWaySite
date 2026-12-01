@@ -1,103 +1,41 @@
+import { useContext, type ReactNode } from 'react'
+import { NavLink } from 'react-router-dom'
+import { MdHome, MdAutoStories, MdPersonOutline, MdInfoOutline, MdMenu, MdMenuOpen } from 'react-icons/md'
 import estilos from './Menu.module.css'
-import { useContext } from 'react'
-import { Link, useLocation, useNavigate} from'react-router-dom'
 import { LayoutContexto } from '../../contextos/LayoutContexto'
-import { IoHomeSharp, IoPersonSharp } from "react-icons/io5";
-import { useAutenticacao } from '../../hooks/useAutenticacao'
-import { BsFillMenuButtonWideFill, BsFillMenuButtonFill  } from "react-icons/bs";
-import { GiBookshelf } from "react-icons/gi";
-import { IoIosLogOut } from "react-icons/io";
 
-export function Menu(){
+type Item = { para: string; rotulo: string; descricao: string; icone: ReactNode }
 
-    const location = useLocation()
+const ITENS: Item[] = [
+  { para: '/principal/home', rotulo: 'Início', descricao: 'Página inicial', icone: <MdHome size={26} /> },
+  { para: '/principal/cursos', rotulo: 'Cursos', descricao: 'Cursos disponíveis', icone: <MdAutoStories size={26} /> },
+  { para: '/principal/perfil', rotulo: 'Perfil', descricao: 'Meu perfil', icone: <MdPersonOutline size={26} /> },
+  { para: '/principal/sobre', rotulo: 'Sobre', descricao: 'Sobre o DigiWay', icone: <MdInfoOutline size={26} /> },
+]
 
-    const { menuAbertoContexto, setMenuAbertoContexto } = useContext(LayoutContexto)
+export function Menu() {
+  const { menuAbertoContexto, setMenuAbertoContexto } = useContext(LayoutContexto)
 
-    const controlarMenu = () => setMenuAbertoContexto(!menuAbertoContexto)
+  return (
+    <aside className={`${estilos.conteiner} ${menuAbertoContexto ? estilos.aberto : ''}`}>
+      <button type="button" className={estilos.botaoMenu} onClick={() => setMenuAbertoContexto(!menuAbertoContexto)} aria-label={menuAbertoContexto ? 'Recolher menu' : 'Expandir menu'} aria-expanded={menuAbertoContexto}>
+        {menuAbertoContexto ? <MdMenuOpen size={30} /> : <MdMenu size={30} />}
+      </button>
 
-    const navegacao = useNavigate()
-
-    const {deslogar} = useAutenticacao()
-
-    const sair = async () =>{
-        await deslogar()
-        navegacao('/')
-    }
-
-    return(
-        <aside
-            className={estilos.conteiner}
-            style={{ width: menuAbertoContexto ? '175px' : '70px' }}
-        >
-            <button
-                className={estilos.botaoMenu}
-                onClick={controlarMenu}
-            >
-                { menuAbertoContexto ? <BsFillMenuButtonWideFill size={32} /> : <BsFillMenuButtonFill size={32} /> }
-            </button>
-
-            <nav 
-                className={estilos.itemConteiner}
-            >
-
-                <Link
-                    className={estilos.item}
-                    style={{
-                        color: location.pathname === '/principal/home' 
-                               ? 'var(--cor-primaria-clara)' 
-                               : 'var(--cor-secundaria-clara)'
-                    }}
-                    to='/principal/home'               
-                >
-                    <IoHomeSharp 
-                        size={28}
-                    />
-                    {menuAbertoContexto && <span className={estilos.rotulo}>Inicial</span>}              
-                </Link>
-
-                <Link
-                    className={estilos.item}
-                    style={{
-                        color: location.pathname === '/principal/cursos' 
-                               ? 'var(--cor-primaria-clara)' 
-                               : 'var(--cor-secundaria-clara)'
-                    }}
-                    to='cursos'               
-                >
-                    <GiBookshelf 
-                        size={28}
-                    />
-                    {menuAbertoContexto && <span className={estilos.rotulo}>Cursos</span>}              
-                </Link>
-
-                <Link
-                    className={estilos.item}
-                    style={{
-                        color: location.pathname === '/principal/perfil' 
-                               ? 'var(--cor-primaria-clara)' 
-                               : 'var(--cor-secundaria-clara)'
-                    }}
-                    to='perfil'               
-                >
-                    <IoPersonSharp 
-                        size={28}
-                    />
-                    {menuAbertoContexto && <span className={estilos.rotulo}>Perfil</span>}              
-                </Link>                
-
-                <button
-                    className={estilos.item}
-                    onClick={sair}               
-                >
-                    <IoIosLogOut 
-                        size={28}
-                        color='var(--cor-secundaria-clara)'
-                    />
-                    {menuAbertoContexto && <span className={estilos.rotulo}>Sair</span>}              
-                </button>
-
-            </nav>
-        </aside>
-    )
+      <nav className={estilos.itemConteiner} aria-label="Navegação principal">
+        {ITENS.map((item) => (
+          <NavLink
+            key={item.para}
+            to={item.para}
+            aria-label={item.descricao}
+            title={item.descricao}
+            className={({ isActive }) => `${estilos.item} ${isActive ? estilos.ativo : ''}`}
+          >
+            <span className={estilos.icone}>{item.icone}</span>
+            <span className={estilos.rotulo}>{item.rotulo}</span>
+          </NavLink>
+        ))}
+      </nav>
+    </aside>
+  )
 }

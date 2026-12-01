@@ -1,0 +1,31 @@
+.pagina { font-family: var(--fonte-base); max-width: 860px; margin: 0 auto; padding: 24px 20px 48px; }
+.apresentacao { display: flex; flex-direction: column; align-items: center; text-align: center; margin-bottom: 24px; }
+.logoCaixa { width: 100%; max-width: 280px; height: 76px; border-radius: 14px; overflow: hidden; background: #fff; margin-bottom: 14px; }
+.logo { width: 100%; height: 100%; object-fit: cover; object-position: center 47%; display: block; }
+.rotulo { font-family: var(--fonte-logo); font-size: .7rem; letter-spacing: 1.5px; color: var(--texto-medio); margin-bottom: 9px; }
+.titulo { font-family: var(--fonte-logo); font-size: 2rem; line-height: 1.25; color: var(--texto); }
+.paragrafo { color: var(--texto-medio); line-height: 1.7; margin-top: 14px; max-width: 640px; }
+.missao { background: var(--escuro); color: var(--escuro-texto); border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+html[data-contraste="alto"] .missao { border: 2px solid #fff; }
+.missaoRotulo { font-family: var(--fonte-logo); font-size: .7rem; letter-spacing: 1.5px; margin-top: 6px; }
+.missaoTitulo { font-family: var(--fonte-logo); font-size: 1.5rem; line-height: 1.3; }
+.missaoTexto { line-height: 1.65; }
+.bloco { margin-top: 32px; }
+.secaoTitulo { font-family: var(--fonte-logo); font-size: 1.5rem; line-height: 1.3; color: var(--texto); margin-bottom: 8px; }
+.descricaoSecao { color: var(--texto-medio); line-height: 1.6; margin-bottom: 14px; }
+.lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+.item { display: flex; align-items: center; gap: 12px; background: var(--superficie); border: 1px solid var(--borda); border-radius: 15px; padding: 13px; }
+html[data-contraste="alto"] .item { border-width: 2px; }
+.valor { background: var(--superficie-suave); }
+.itemIcone { flex: none; width: 46px; height: 46px; border-radius: 13px; background: var(--superficie-destaque); color: var(--acento); display: flex; align-items: center; justify-content: center; }
+.itemTitulo { display: block; font-family: var(--fonte-logo); font-size: 1rem; color: var(--texto); margin-bottom: 4px; }
+.itemDescricao { display: block; color: var(--texto-medio); font-size: .85rem; line-height: 1.5; }
+.membro { display: flex; align-items: center; gap: 13px; background: var(--superficie); border: 1px solid var(--borda); border-radius: 16px; padding: 13px; }
+html[data-contraste="alto"] .membro { border-width: 2px; }
+.foto { flex: none; width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: center top; background: var(--superficie-destaque); }
+.nome { display: block; font-family: var(--fonte-logo); font-size: 1.05rem; color: var(--texto); }
+.cargo { display: block; color: var(--texto-medio); font-size: .85rem; line-height: 1.5; margin-top: 4px; }
+.rodape { margin-top: 34px; background: var(--escuro); color: var(--escuro-texto); border-radius: 20px; padding: 26px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+html[data-contraste="alto"] .rodape { border: 2px solid #fff; }
+.rodapeTitulo { font-family: var(--fonte-logo); font-size: 1.5rem; margin-top: 4px; }
+.rodapeTexto { font-size: .85rem; line-height: 1.5; }

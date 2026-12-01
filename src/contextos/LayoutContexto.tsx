@@ -1,45 +1,22 @@
-import { createContext, useState } from "react";
-import { type ReactNode } from "react";
-
-interface LayoutProviderProps {
-  children: ReactNode;
-}
+/* eslint-disable react-refresh/only-export-components */
+import { createContext, useState, type ReactNode } from 'react'
 
 interface LayoutTipoContexto {
-  menuAbertoContexto: boolean;
-  emailUsuarioContexto: string;
-  nomeUsuarioContexto: string;
-  setMenuAbertoContexto: (menu: boolean) => void;
-  setEmailUsuarioContexto: (email: string) => void;
-  setNomeUsuarioContexto: (nome: string) => void;
+  menuAbertoContexto: boolean
+  setMenuAbertoContexto: (menu: boolean) => void
 }
 
 export const LayoutContexto = createContext<LayoutTipoContexto>({
   menuAbertoContexto: false,
-  emailUsuarioContexto: "",
-  nomeUsuarioContexto: "",
   setMenuAbertoContexto: () => {},
-  setEmailUsuarioContexto: () => {},
-  setNomeUsuarioContexto: () => {},
-});
+})
 
-export const LayoutProvider = ({ children }: LayoutProviderProps) => {
-  const [menuAbertoContexto, setMenuAbertoContexto] = useState(false);
-  const [emailUsuarioContexto, setEmailUsuarioContexto] = useState("");
-  const [nomeUsuarioContexto, setNomeUsuarioContexto] = useState("");
+export const LayoutProvider = ({ children }: { children: ReactNode }) => {
+  const [menuAbertoContexto, setMenuAbertoContexto] = useState(false)
 
   return (
-    <LayoutContexto.Provider
-      value={{
-        menuAbertoContexto,
-        setMenuAbertoContexto,
-        emailUsuarioContexto,
-        setEmailUsuarioContexto,
-        nomeUsuarioContexto,
-        setNomeUsuarioContexto,
-      }}
-    >
+    <LayoutContexto.Provider value={{ menuAbertoContexto, setMenuAbertoContexto }}>
       {children}
     </LayoutContexto.Provider>
-  );
-};
+  )
+}

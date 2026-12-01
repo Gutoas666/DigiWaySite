@@ -1,41 +1,25 @@
-.conteiner {
-  background: linear-gradient(
-    to right,
-    var(--cor-primaria-escura) 0%,
-    var(--cor-terciaria-fundo) 100%
-  );
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  align-items: flex-start;
-  padding-left: 20px;
-  font-family: var(--fonte-logo);
+.conteiner { background: var(--escuro); border-right: 1px solid var(--escuro-2); display: flex; flex-direction: column; align-items: stretch; padding: 12px 10px; width: 76px; transition: width .2s ease; font-family: var(--fonte-logo); }
+html[data-contraste="alto"] .conteiner { border-right: 2px solid #fff; }
+.aberto { width: 190px; }
+.botaoMenu { background: none; border: none; color: var(--escuro-texto); margin: 8px 0 14px; padding: 8px; display: flex; align-items: center; justify-content: flex-start; border-radius: 12px; }
+.botaoMenu:hover { background: rgba(168, 202, 255, 0.12); }
+.itemConteiner { display: flex; flex-direction: column; gap: 6px; }
+.item { display: flex; align-items: center; gap: 14px; padding: 11px 10px; border-radius: 12px; text-decoration: none; color: #B9A8D6; }
+html[data-contraste="alto"] .item { color: #fff; }
+.item:hover { background: rgba(168, 202, 255, 0.1); }
+.ativo { color: var(--escuro-texto); background: rgba(168, 202, 255, 0.2); }
+html[data-contraste="alto"] .ativo { background: #fff; color: #000; }
+.rotulo { font-size: .95rem; white-space: nowrap; }
+.conteiner:not(.aberto) .rotulo { display: none; }
+.icone { flex: none; }
+
+@media (max-width: 720px) {
+  .conteiner, .aberto { position: fixed; z-index: 50; left: 0; right: 0; bottom: 0; width: 100%; flex-direction: row; padding: 6px 8px; border-right: none; border-top: 1px solid var(--escuro-2); }
+  .botaoMenu { display: none; }
+  .itemConteiner { flex-direction: row; width: 100%; justify-content: space-around; }
+  .item { flex-direction: column; gap: 3px; padding: 6px 12px; font-size: .7rem; }
+  .rotulo, .conteiner:not(.aberto) .rotulo { display: inline; font-size: .7rem; }
 }
 
-.botaoMenu {
-  background: none;
-  border: none;
-  color: var(--cor-secundaria-clara);
-  margin: 20px 0px;
-  cursor: pointer;
-}
-
-.itemConteiner {
-  width: 100%;
-}
-
-.item {
-  display: flex;
-  justify-content: flex-start;
-  align-items: center;
-  padding: 5px 0px;
-  margin-bottom: 10px;
-  text-decoration: none;
-}
-
-.rotulo {
-  color: var(--cor-secundaria-clara);
-  margin-left: 20px;
-  font-size: 1rem;
-  font-family: var(--fonte-logo);
-}
+html[data-contraste="alto"] .item:hover { background: #222; }
+html[data-contraste="alto"] .ativo:hover { background: #fff; }

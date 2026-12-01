@@ -1,226 +1,108 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { MdMenuBook, MdArrowForward, MdAutoStories, MdPlayArrow, MdSchool, MdCheckCircleOutline, MdWorkspacePremium, MdChevronRight, MdPersonOutline } from 'react-icons/md'
 import estilos from './Home.module.css'
-
-import fotoL from '../assets/imagens/leandro.jpeg'
-import fotoLeo from '../assets/imagens/leonardo.jpg'
-import fotoG from '../assets/imagens/gustavo.jpg'
-import fotoF from '../assets/imagens/fumaca.jpg'
-
-type Passo = {
-    icone: string
-    titulo: string
-    texto: string
-}
-
-type Membro = {
-    foto: string
-    nome: string
-    cargo: string
-    descricao: string
-}
-
-type Valor = {
-    titulo: string
-    texto: string
-}
-
-const passos: Passo[] = [
-    {
-        icone: '🔍',
-        titulo: 'Identifique sua dúvida',
-        texto: 'Encontre facilmente o tema que precisa aprender, organizado em categorias visuais e intuitivas.',
-    },
-    {
-        icone: '📖',
-        titulo: 'Aprenda no seu ritmo',
-        texto: 'Tutoriais em linguagem simples, com imagens e passo a passo adaptados para iniciantes.',
-    },
-    {
-        icone: '✅',
-        titulo: 'Pratique com segurança',
-        texto: 'Exercícios práticos para fixar o aprendizado sem medo de errar ou perder dados.',
-    },
-    {
-        icone: '🌐',
-        titulo: 'Explore o digital',
-        texto: 'Com confiança adquirida, o usuário passa a usar serviços, apps e internet de forma independente.',
-    },
-]
-
-const membros: Membro[] = [
-    {
-        foto: fotoG,
-        nome: 'Gustavo T',
-        cargo: 'Dev & Documentação',
-        descricao: 'Responsável pelo desenvolvimento e pela documentação técnica do projeto.',
-    },
-    {
-        foto: fotoF,
-        nome: 'Victor Felipe',
-        cargo: 'Design & UX',
-        descricao: 'Cuida da experiência do usuário e da identidade visual do aplicativo.',
-    },
-    {
-        foto: fotoLeo,
-        nome: 'Leonardo Prates',
-        cargo: 'Back-end & Banco de Dados',
-        descricao: 'Desenvolve a lógica de negócio e a estrutura de dados da aplicação.',
-    },
-    {
-        foto: fotoL,
-        nome: 'Leandro Amorim',
-        cargo: 'Pesquisa & Conteúdo',
-        descricao: 'Responsável pela pesquisa bibliográfica e pelo conteúdo educacional do app.',
-    },
-]
-
-const valores: Valor[] = [
-    {
-        titulo: 'Acessibilidade acima de tudo',
-        texto: 'Todo elemento do DigiWay é pensado para ser compreendido por qualquer pessoa, em qualquer contexto.',
-    },
-    {
-        titulo: 'Empatia no design',
-        texto: 'Desenvolvemos olhando para o usuário, não para a tecnologia. A experiência começa com escuta ativa.',
-    },
-    {
-        titulo: 'Aprendizado progressivo',
-        texto: 'Respeitamos o ritmo de cada pessoa, evoluindo o conteúdo conforme a confiança do usuário cresce.',
-    },
-    {
-        titulo: 'Impacto social real',
-        texto: 'Não queremos apenas um app funcionando — queremos que pessoas reais se sintam incluídas no mundo digital.',
-    },
-    {
-        titulo: 'Gratuidade e abertura',
-        texto: 'Acesso a informação de qualidade não deve depender de condição financeira.',
-    },
-    {
-        titulo: 'Linguagem humana',
-        texto: 'Zero jargão técnico. Falamos como pessoas, porque nossos usuários são pessoas.',
-    },
-]
+import { useAutenticacao } from '../hooks/useAutenticacao'
+import { lerProgresso, type ProgressoCursos } from '../utilitarios/progressoCursos'
+import { CURSOS } from '../constantes/CatalogoCursos'
 
 export function Home() {
-    return (
-        <div className={estilos.pagina}>
+  const { usuarioContexto } = useAutenticacao()
+  const navegacao = useNavigate()
 
-            <main>
-                <section className={estilos.heroPrincipal}>
-                    <div className={estilos.rotuloHero}>Sobre o projeto</div>
-                    <h1>
-                        Tecnologia que <em>inclui</em> quem ficou para trás
-                    </h1>
-                    <p className={estilos.subtituloHero}>
-                        O DigiWay nasceu com uma missão simples: tornar o mundo digital acessível para todos,
-                        independente da idade ou do nível de experiência com tecnologia.
-                    </p>
-                    <div className={estilos.listaBadges}>
-                        <span className={estilos.badge}> App mobile</span>
-                        <span className={estilos.badge}>Inclusão digital</span>
-                        <span className={estilos.badge}>TCC — Etec de Hortolândia</span>
-                        <span className={estilos.badge}> Acessibilidade</span>
-                    </div>
-                </section>
+  // O progresso fica no navegador, então é lido de forma síncrona.
+  const [dados] = useState<ProgressoCursos>(() => lerProgresso())
 
-                <section className={estilos.missao}>
-                    <div className={estilos.container}>
-                        <p className={estilos.rotuloSecao}>Nossa missão</p>
-                        <h2 className={estilos.tituloSecao}>Por que o DigiWay existe</h2>
-                        <p className={estilos.descricaoSecao}>
-                            Milhões de brasileiros enfrentam barreiras no acesso à tecnologia — não por falta de interesse,
-                            mas por falta de orientação clara e linguagem acessível. O DigiWay existe para mudar esse cenário,
-                            oferecendo um guia digital pensado para quem está dando os primeiros passos.
-                        </p>
-                        <div className={estilos.gradeMissao}>
-                            <div className={estilos.itemMissao}>
-                                <div className={estilos.numeroMissao}>46%</div>
-                                <div className={estilos.textoMissao}>dos brasileiros acima de 60 anos nunca usaram a internet regularmente</div>
-                            </div>
-                            <div className={estilos.itemMissao}>
-                                <div className={estilos.numeroMissao}>1 de 4</div>
-                                <div className={estilos.textoMissao}>pessoas em situação de baixa renda não sabe usar serviços digitais básicos</div>
-                            </div>
-                            <div className={estilos.itemMissao}>
-                                <div className={estilos.numeroMissao}>100%</div>
-                                <div className={estilos.textoMissao}>gratuito e pensado para ser simples desde o primeiro acesso</div>
-                            </div>
-                            <div className={estilos.itemMissao}>
-                                <div className={estilos.numeroMissao}>4</div>
-                                <div className={estilos.textoMissao}>estudantes apaixonados por tecnologia e inclusão social desenvolvendo a solução</div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
+  const emAndamento = CURSOS.filter((c) => {
+    const qtd = dados.aulasConcluidas[c.id] ?? 0
+    return qtd > 0 && qtd < c.aulas.length
+  })
+  const ultimo = CURSOS.find((c) => c.id === dados.ultimoCursoId)
+  const cursoAtual = ultimo && (dados.aulasConcluidas[ultimo.id] ?? 0) < ultimo.aulas.length ? ultimo : emAndamento[0] ?? null
+  const concluidos = CURSOS.filter((c) => (dados.aulasConcluidas[c.id] ?? 0) >= c.aulas.length).length
+  const aulasFeitas = CURSOS.reduce((total, c) => total + Math.min(c.aulas.length, dados.aulasConcluidas[c.id] ?? 0), 0)
+  const nome = (usuarioContexto?.nome || usuarioContexto?.email?.split('@')[0] || 'estudante').trim().split(' ')[0]
 
-                <section className={estilos.comoFunciona}>
-                    <div className={estilos.container}>
-                        <p className={estilos.rotuloSecao}>Como funciona</p>
-                        <h2 className={estilos.tituloSecao}>Simples do início ao fim</h2>
-                        <p className={estilos.descricaoSecao}>
-                            O DigiWay guia o usuário passo a passo, com linguagem clara e sem termos técnicos.
-                        </p>
-                        <div className={estilos.gradePassos}>
-                            {passos.map((item) => (
-                                <article key={item.titulo} className={estilos.cartaoPasso}>
-                                    <div className={estilos.iconePasso}>{item.icone}</div>
-                                    <h3>{item.titulo}</h3>
-                                    <p>{item.texto}</p>
-                                </article>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+  const irParaCurso = (id: number) => navegacao(`/principal/cursos?continuar=${id}`)
 
-                <section className={estilos.equipe}>
-                    <div className={estilos.container}>
-                        <p className={estilos.rotuloSecao}>A equipe</p>
-                        <h2 className={estilos.tituloSecao}>Quem está por trás do DigiWay</h2>
-                        <p className={estilos.descricaoSecao}>
-                            Quatro estudantes do curso técnico da Etec de Hortolândia, unidos pela vontade de usar
-                            tecnologia como ferramenta de transformação social.
-                        </p>
-                        <div className={estilos.gradeEquipe}>
-                            {membros.map((membro) => (
-                                <article key={membro.nome} className={estilos.cartaoMembro}>
-                                    <div className={estilos.avatar}>
-                                        <img src={membro.foto} alt={membro.nome} />
-                                    </div>
-                                    <h3>{membro.nome}</h3>
-                                    <div className={estilos.cargoMembro}>{membro.cargo}</div>
-                                    <p className={estilos.descricaoMembro}>{membro.descricao}</p>
-                                </article>
-                            ))}
-                        </div>
-                    </div>
-                </section>
+  const feitas = cursoAtual ? dados.aulasConcluidas[cursoAtual.id] ?? 0 : 0
+  const percentual = cursoAtual ? Math.round((feitas / cursoAtual.aulas.length) * 100) : 0
 
-                <section className={estilos.valores}>
-                    <div className={estilos.container}>
-                        <p className={estilos.rotuloSecao}>Nossos valores</p>
-                        <h2 className={estilos.tituloSecao}>O que nos guia</h2>
-                        <div className={estilos.listaValores}>
-                            {valores.map((valor) => (
-                                <div key={valor.titulo} className={estilos.itemValor}>
-                                    <div className={estilos.pontoValor}></div>
-                                    <div>
-                                        <h4>{valor.titulo}</h4>
-                                        <p>{valor.texto}</p>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
-                    </div>
-                </section>
-
-                <section className={estilos.secaoCta}>
-                    <div className={estilos.container}>
-                        <h2>Faça parte dessa mudança</h2>
-                        <p>
-                            O DigiWay está sendo construído para servir comunidades reais. Acompanhe nossa jornada e nos ajude a chegar a quem mais precisa.
-                        </p>
-                    </div>
-                </section>
-            </main>
+  return (
+    <div className={estilos.pagina}>
+      <section className={estilos.hero}>
+        <div className={estilos.interno}>
+          <p className={estilos.rotulo}>BEM-VINDO AO DIGIWAY</p>
+          <h2 className={estilos.titulo}>Olá, {nome}!</h2>
+          <p className={estilos.descricao}>Cada passo conta. Continue aprendendo a usar a tecnologia com mais confiança.</p>
+          <button type="button" className={estilos.botaoHero} onClick={() => navegacao('/principal/cursos')}>
+            <MdMenuBook size={20} aria-hidden="true" />
+            Explorar cursos
+            <MdArrowForward size={18} aria-hidden="true" />
+          </button>
         </div>
-    )
+      </section>
+
+      <section className={estilos.secao}>
+        <h3 className={estilos.secaoTitulo}>Continuar aprendendo</h3>
+        {cursoAtual ? (
+          <div className={estilos.cursoCard}>
+            <div className={estilos.cursoCabecalho}>
+              <div className={estilos.iconeCurso}><MdAutoStories size={26} aria-hidden="true" /></div>
+              <div>
+                <p className={estilos.cursoCategoria}>{cursoAtual.categoria} · {cursoAtual.nivel}</p>
+                <p className={estilos.cursoTitulo}>{cursoAtual.titulo}</p>
+              </div>
+            </div>
+            <p className={estilos.proxima}>Próxima aula: {cursoAtual.aulas[feitas]?.titulo ?? 'Revisar conteúdo'}</p>
+            <div className={estilos.progressoTopo}>
+              <span>{feitas} de {cursoAtual.aulas.length} aulas</span>
+              <span>{percentual}%</span>
+            </div>
+            <div className={estilos.trilha} role="progressbar" aria-valuenow={percentual} aria-valuemin={0} aria-valuemax={100}>
+              <div className={estilos.preenchimento} style={{ width: `${percentual}%` }} />
+            </div>
+            <button type="button" className={estilos.botaoContinuar} onClick={() => irParaCurso(cursoAtual.id)} aria-label={`Continuar curso ${cursoAtual.titulo}`}>
+              <MdPlayArrow size={22} aria-hidden="true" />
+              Continuar de onde parei
+            </button>
+          </div>
+        ) : (
+          <div className={estilos.vazio}>
+            <MdSchool size={32} aria-hidden="true" />
+            <p className={estilos.vazioTitulo}>Seu aprendizado começa aqui</p>
+            <p className={estilos.ajuda}>Escolha um curso e marque suas aulas concluídas. Ele aparecerá aqui para você continuar depois.</p>
+            <button type="button" className={estilos.link} onClick={() => navegacao('/principal/cursos')}>
+              Escolher um curso <MdArrowForward size={18} aria-hidden="true" />
+            </button>
+          </div>
+        )}
+      </section>
+
+      <section className={estilos.secao}>
+        <h3 className={estilos.secaoTitulo}>Seu aprendizado em números</h3>
+        <div className={estilos.numeros}>
+          <div className={estilos.numeroCard}><MdMenuBook size={23} aria-hidden="true" /><span className={estilos.numero}>{CURSOS.length}</span><span className={estilos.numeroRotulo}>Cursos disponíveis</span></div>
+          <div className={estilos.numeroCard}><MdCheckCircleOutline size={23} aria-hidden="true" /><span className={estilos.numero}>{aulasFeitas}</span><span className={estilos.numeroRotulo}>Aulas concluídas</span></div>
+          <div className={estilos.numeroCard}><MdWorkspacePremium size={23} aria-hidden="true" /><span className={estilos.numero}>{concluidos}</span><span className={estilos.numeroRotulo}>Cursos finalizados</span></div>
+        </div>
+      </section>
+
+      <section className={estilos.secao}>
+        <h3 className={estilos.secaoTitulo}>Acesso rápido</h3>
+        <div className={estilos.atalhos}>
+          <button type="button" className={estilos.atalho} onClick={() => navegacao('/principal/cursos')}>
+            <MdSchool size={24} aria-hidden="true" />
+            <span className={estilos.atalhoTexto}><span className={estilos.atalhoTitulo}>Todos os cursos</span><span className={estilos.ajuda}>Aprenda com aulas, atividades e questionários.</span></span>
+            <MdChevronRight size={24} aria-hidden="true" />
+          </button>
+          <button type="button" className={estilos.atalho} onClick={() => navegacao('/principal/perfil')}>
+            <MdPersonOutline size={24} aria-hidden="true" />
+            <span className={estilos.atalhoTexto}><span className={estilos.atalhoTitulo}>Meu perfil</span><span className={estilos.ajuda}>Confira seus dados e informações.</span></span>
+            <MdChevronRight size={24} aria-hidden="true" />
+          </button>
+        </div>
+      </section>
+    </div>
+  )
 }

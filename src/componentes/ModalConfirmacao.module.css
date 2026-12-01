@@ -1,0 +1,20 @@
+.fundo { position: fixed; inset: 0; background: rgba(26, 15, 46, 0.6); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 99999; }
+html[data-contraste="alto"] .fundo { background: rgba(0, 0, 0, .94); }
+.conteiner { width: 100%; max-width: 420px; background: var(--fundo); color: var(--texto); border: 1px solid var(--borda); border-radius: 24px; padding: 26px; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: var(--sombra); }
+html[data-contraste="alto"] .conteiner { border-width: 2px; }
+.icone { width: 64px; height: 64px; border-radius: 50%; background: var(--superficie-suave); color: var(--acento); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+.perigo .icone { color: var(--erro); }
+.titulo { font-family: var(--fonte-logo); font-size: 1.45rem; }
+.mensagem { color: var(--texto-medio); line-height: 1.55; margin: 10px 0 18px; }
+.campoSenha { width: 100%; display: flex; flex-direction: column; text-align: left; gap: 7px; margin-bottom: 14px; }
+.campoSenha label { font-weight: 600; font-size: .85rem; }
+.campoSenha input { height: 50px; border-radius: 13px; border: 1px solid var(--borda); background: var(--superficie); color: var(--texto); padding: 0 14px; }
+html[data-contraste="alto"] .campoSenha input { border-width: 2px; }
+.erro { color: var(--erro); font-size: .85rem; margin-bottom: 12px; }
+.botoes { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.botaoConfirmar { min-height: 50px; border: none; border-radius: 26px; background: var(--botao-fundo); color: var(--botao-texto); font-weight: 600; }
+.perigo .botaoConfirmar { background: var(--erro); color: #fff; }
+html[data-contraste="alto"] .perigo .botaoConfirmar { background: #fff; color: #000; }
+html[data-contraste="alto"] .botaoConfirmar { border: 2px solid #000; outline: 1px solid #fff; }
+.botaoCancelar { min-height: 46px; border: none; background: transparent; color: var(--texto-medio); font-weight: 600; }
+.botaoConfirmar:disabled, .botaoCancelar:disabled { opacity: .55; cursor: default; }

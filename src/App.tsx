@@ -1,12 +1,18 @@
-import { Rotas } from "./rotas/Rotas";
-import { LayoutProvider } from "./contextos/LayoutContexto";
+import { Rotas } from './rotas/Rotas'
+import { LayoutProvider } from './contextos/LayoutContexto'
+import { AcessibilidadeProvider } from './contextos/AcessibilidadeContexto'
+import { AutenticacaoProvider } from './contextos/AutenticacaoContexto'
 
 function App() {
   return (
-    <LayoutProvider>
-      <Rotas />
-    </LayoutProvider>
-  );
+    <AcessibilidadeProvider>
+      <AutenticacaoProvider>
+        <LayoutProvider>
+          <Rotas />
+        </LayoutProvider>
+      </AutenticacaoProvider>
+    </AcessibilidadeProvider>
+  )
 }
 
-export default App;
+export default App

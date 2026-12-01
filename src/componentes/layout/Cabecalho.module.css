@@ -1,28 +1,28 @@
-.conteiner {
-  background-color: var(--cor-primaria-escura);
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: 72px;
-  min-height: 72px;
-  padding: 0 1.2rem;
-  font-family: var(--fonte-logo);
+.conteiner { background: var(--escuro); border-bottom: 1px solid var(--escuro-2); padding: 10px 16px; display: flex; align-items: center; gap: 12px; min-height: 72px; font-family: var(--fonte-logo); }
+html[data-contraste="alto"] .conteiner { border-bottom: 2px solid #fff; }
+.logoCaixa { flex: none; width: 176px; height: 48px; border-radius: 12px; background: #fff; overflow: hidden; }
+.logo { width: 100%; height: 100%; object-fit: cover; object-position: center 47%; display: block; }
+.titulo { flex: 1; min-width: 0; text-align: center; color: var(--escuro-texto); font-family: var(--fonte-logo); font-size: 1.3rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.acoes { display: flex; align-items: center; gap: 10px; }
+.saida { width: 46px; height: 46px; border-radius: 50%; border: none; background: rgba(168, 202, 255, 0.16); color: var(--escuro-texto); display: flex; align-items: center; justify-content: center; }
+html[data-contraste="alto"] .saida { border: 2px solid #fff; background: #000; }
+.saida:hover { opacity: .75; }
+.saida:disabled { opacity: .5; cursor: default; }
+.fundo { position: fixed; inset: 0; background: rgba(0,0,0,.65); display: flex; align-items: center; justify-content: center; padding: 24px; z-index: 99999; }
+.modal { width: 100%; max-width: 400px; background: var(--fundo); color: var(--texto); border-radius: 24px; padding: 25px; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: var(--sombra); }
+html[data-contraste="alto"] .modal { border: 2px solid #fff; }
+.modalIcone { width: 70px; height: 70px; border-radius: 50%; background: var(--superficie-suave); color: var(--acento); display: flex; align-items: center; justify-content: center; margin-bottom: 17px; }
+.modalTitulo { font-family: var(--fonte-logo); font-size: 1.5rem; }
+.modalDescricao { color: var(--texto-medio); line-height: 1.55; margin: 10px 0 22px; font-size: .95rem; }
+.erro { color: var(--erro); font-size: .85rem; margin-bottom: 12px; }
+.botaoSair { width: 100%; min-height: 52px; border-radius: 26px; border: none; background: var(--acento); color: var(--acento-texto); font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 9px; }
+html[data-contraste="alto"] .botaoSair { border: 2px solid #000; outline: 1px solid #fff; }
+.botaoCancelar { width: 100%; min-height: 48px; margin-top: 10px; border: none; background: transparent; color: var(--texto-medio); font-weight: 600; }
+.botaoSair:disabled, .botaoCancelar:disabled { opacity: .5; cursor: default; }
+@media (max-width: 560px) {
+  .conteiner { flex-wrap: wrap; padding: 8px 12px; }
+  .logoCaixa { width: 128px; height: 40px; }
+  .titulo { font-size: 1.05rem; }
+  .acoes :global(span) { display: none; }
 }
-
-.logo {
-  width: 100%;
-  max-width: 220px;
-  height: auto;
-  object-fit: contain;
-}
-
-.usuario {
-  position: absolute;
-  right: 1.2rem;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--cor-secundaria-escura);
-  font-size: 0.95rem;
-  text-align: right;
-}
+html[data-contraste="alto"] .fundo { background: rgba(0, 0, 0, .94); }
