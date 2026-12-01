@@ -10,7 +10,6 @@
     --cor-terciaria-fundo: #FAFBFF;
     --cor-branco: #FFFFFF;
     --cor-texto-suave: #5D5570;
-
     /* Tokens semânticos (trocam no alto contraste) */
     --fundo: var(--cor-terciaria-fundo);
     --superficie: var(--cor-branco);
@@ -36,7 +35,6 @@
     --aviso-fundo: #FFF3E7;
     --aviso-borda: #C56B26;
     --sombra: 0 10px 30px rgba(26, 15, 46, 0.12);
-
     --fonte-base: "Figtree", sans-serif;
     --fonte-logo: "Aldrich", "Merriweather Sans", "Cantarell", sans-serif;
     --tamanho-pequeno: .75rem;
@@ -46,12 +44,17 @@
     --tamanho-logo1: 3rem;
     --tamanho-logo2: 6rem;
 }
-
 /* ACESSIBILIDADE: tamanho do texto */
-html[data-texto="grande"] { font-size: 116%; }
-html[data-texto="muitoGrande"] { font-size: 132%; }
 
+html[data-texto="grande"] {
+    font-size: 116%;
+}
+
+html[data-texto="muitoGrande"] {
+    font-size: 132%;
+}
 /* ACESSIBILIDADE: alto contraste */
+
 html[data-contraste="alto"] {
     --fundo: #000000;
     --superficie: #000000;
@@ -78,8 +81,8 @@ html[data-contraste="alto"] {
     --aviso-borda: #FFD27A;
     --sombra: none;
 }
-
 /* ACESSIBILIDADE: reduzir movimento */
+
 html[data-movimento="reduzido"] *,
 html[data-movimento="reduzido"] *::before,
 html[data-movimento="reduzido"] *::after {
@@ -109,16 +112,20 @@ h1 {
     font-size: var(--tamanho-titulo);
 }
 
-button { cursor: pointer; }
+button {
+    cursor: pointer;
+}
 
 :focus-visible {
     outline: 3px solid var(--acento-suave);
     outline-offset: 2px;
 }
 
-html[data-contraste="alto"] :focus-visible { outline-color: #FFD27A; }
-
+html[data-contraste="alto"] :focus-visible {
+    outline-color: #FFD27A;
+}
 /* Utilitário usado por leitores de tela */
+
 .somenteLeitor {
     position: absolute;
     width: 1px;

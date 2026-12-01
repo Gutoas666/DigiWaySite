@@ -1,9 +1,73 @@
-.fundo { position: fixed; inset: 0; background: rgba(26, 15, 46, 0.6); display: flex; align-items: center; justify-content: center; padding: 20px; z-index: 99999; }
-.conteiner { width: 100%; max-width: 400px; background: var(--fundo); color: var(--texto); border: 1px solid var(--borda); border-radius: 24px; padding: 26px; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: var(--sombra); }
-html[data-contraste="alto"] .conteiner { border-width: 2px; }
-.icone { width: 64px; height: 64px; border-radius: 50%; background: var(--superficie-suave); color: var(--acento); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
-.titulo { font-family: var(--fonte-logo); font-size: 1.45rem; color: var(--texto); }
-.mensagem { color: var(--texto-medio); line-height: 1.55; margin: 10px 0 22px; white-space: pre-line; }
-.botao { width: 100%; min-height: 50px; border-radius: 26px; border: none; background: var(--botao-fundo); color: var(--botao-texto); font-weight: 600; }
-html[data-contraste="alto"] .botao { border: 2px solid #000; outline: 1px solid #fff; }
-html[data-contraste="alto"] .fundo { background: rgba(0, 0, 0, .94); }
+.fundo {
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 15, 46, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 99999;
+}
+
+.conteiner {
+    width: 100%;
+    max-width: 400px;
+    background: var(--fundo);
+    color: var(--texto);
+    border: 1px solid var(--borda);
+    border-radius: 24px;
+    padding: 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: var(--sombra);
+}
+
+html[data-contraste="alto"] .conteiner {
+    border-width: 2px;
+}
+
+.icone {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: var(--superficie-suave);
+    color: var(--acento);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+}
+
+.titulo {
+    font-family: var(--fonte-logo);
+    font-size: 1.45rem;
+    color: var(--texto);
+}
+
+.mensagem {
+    color: var(--texto-medio);
+    line-height: 1.55;
+    margin: 10px 0 22px;
+    white-space: pre-line;
+}
+
+.botao {
+    width: 100%;
+    min-height: 50px;
+    border-radius: 26px;
+    border: none;
+    background: var(--botao-fundo);
+    color: var(--botao-texto);
+    font-weight: 600;
+}
+
+html[data-contraste="alto"] .botao {
+    border: 2px solid #000;
+    outline: 1px solid #fff;
+}
+
+html[data-contraste="alto"] .fundo {
+    background: rgba(0, 0, 0, .94);
+}

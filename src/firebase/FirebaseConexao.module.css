@@ -22,7 +22,7 @@
 .icone {
     margin-bottom: 20px;
     font-size: var(--tamanho-logo1);
-    color: var(--cor-terciaria-erro); 
+    color: var(--cor-terciaria-erro);
 }
 
 .mensagem {

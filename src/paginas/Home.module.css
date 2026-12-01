@@ -1,40 +1,278 @@
-.pagina { font-family: var(--fonte-base); background: var(--fundo); padding-bottom: 40px; }
-.hero { background: var(--escuro); color: var(--escuro-texto); padding: 34px 28px; }
-html[data-contraste="alto"] .hero { border-bottom: 2px solid #fff; }
-.interno { max-width: 1000px; margin: 0 auto; }
-.rotulo { font-family: var(--fonte-logo); font-size: .7rem; letter-spacing: 1.3px; }
-.titulo { font-family: var(--fonte-logo); font-size: 2.2rem; color: var(--escuro-texto); margin-top: 8px; }
-.descricao { line-height: 1.6; margin-top: 10px; max-width: 560px; }
-.botaoHero { margin-top: 22px; display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border: none; border-radius: 14px; background: var(--escuro-texto); color: var(--escuro); font-weight: 600; }
-html[data-contraste="alto"] .botaoHero { background: #fff; color: #000; }
-.botaoHero:hover { opacity: .9; }
-.secao { max-width: 1000px; margin: 0 auto; padding: 26px 24px 0; }
-.secaoTitulo { font-family: var(--fonte-logo); font-size: 1.35rem; color: var(--texto); margin-bottom: 14px; }
-.cursoCard, .vazio, .atalho, .numeroCard { background: var(--superficie); border: 1px solid var(--borda); border-radius: 18px; }
-html[data-contraste="alto"] .cursoCard, html[data-contraste="alto"] .vazio, html[data-contraste="alto"] .atalho, html[data-contraste="alto"] .numeroCard { border-width: 2px; }
-.cursoCard { padding: 20px; max-width: 640px; }
-.cursoCabecalho { display: flex; gap: 14px; align-items: center; }
-.iconeCurso { flex: none; width: 54px; height: 54px; border-radius: 14px; background: var(--superficie-destaque); color: var(--acento); display: flex; align-items: center; justify-content: center; }
-.cursoCategoria { color: var(--texto-medio); font-size: .8rem; font-weight: 600; }
-.cursoTitulo { font-family: var(--fonte-logo); font-size: 1.15rem; margin-top: 3px; }
-.proxima { color: var(--texto-medio); font-size: .9rem; margin-top: 17px; line-height: 1.4; }
-.progressoTopo { display: flex; justify-content: space-between; margin: 14px 0 7px; color: var(--texto-medio); font-size: .8rem; font-weight: 600; }
-.trilha { height: 9px; border-radius: 9px; background: var(--superficie-suave); overflow: hidden; }
-html[data-contraste="alto"] .trilha { background: #333; }
-.preenchimento { height: 100%; border-radius: 9px; background: var(--acento); transition: width .3s ease; }
-.botaoContinuar { margin-top: 20px; width: 100%; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 13px; border: none; border-radius: 13px; background: var(--acento); color: var(--acento-texto); font-weight: 600; }
-html[data-contraste="alto"] .botaoContinuar { border: 2px solid #000; outline: 1px solid #fff; }
-.vazio { padding: 22px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; max-width: 640px; color: var(--acento); }
-.vazioTitulo { font-family: var(--fonte-logo); font-size: 1.1rem; color: var(--texto); }
-.ajuda { color: var(--texto-suave); font-size: .85rem; line-height: 1.5; }
-.link { display: inline-flex; align-items: center; gap: 7px; border: none; background: transparent; color: var(--texto-medio); font-weight: 600; padding: 4px 0; }
-.numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; max-width: 640px; }
-.numeroCard { padding: 16px 10px; display: flex; flex-direction: column; align-items: center; gap: 7px; text-align: center; color: var(--acento); }
-.numero { font-family: var(--fonte-logo); font-size: 1.9rem; color: var(--texto); }
-.numeroRotulo { font-size: .8rem; color: var(--texto-medio); }
-.atalhos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; max-width: 700px; }
-.atalho { display: flex; align-items: center; gap: 14px; padding: 16px; text-align: left; color: var(--acento); width: 100%; }
-.atalho:hover { background: var(--superficie-suave); }
-.atalhoTexto { flex: 1; }
-.atalhoTitulo { display: block; font-family: var(--fonte-logo); font-size: 1rem; color: var(--texto); margin-bottom: 3px; }
-@media (max-width: 480px) { .titulo { font-size: 1.8rem; } .numeroRotulo { font-size: .7rem; } }
+.pagina {
+    font-family: var(--fonte-base);
+    background: var(--fundo);
+    padding-bottom: 40px;
+}
+
+.hero {
+    background: var(--escuro);
+    color: var(--escuro-texto);
+    padding: 34px 28px;
+}
+
+html[data-contraste="alto"] .hero {
+    border-bottom: 2px solid #fff;
+}
+
+.interno {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.rotulo {
+    font-family: var(--fonte-logo);
+    font-size: .7rem;
+    letter-spacing: 1.3px;
+}
+
+.titulo {
+    font-family: var(--fonte-logo);
+    font-size: 2.2rem;
+    color: var(--escuro-texto);
+    margin-top: 8px;
+}
+
+.descricao {
+    line-height: 1.6;
+    margin-top: 10px;
+    max-width: 560px;
+}
+
+.botaoHero {
+    margin-top: 22px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 14px;
+    background: var(--escuro-texto);
+    color: var(--escuro);
+    font-weight: 600;
+}
+
+html[data-contraste="alto"] .botaoHero {
+    background: #fff;
+    color: #000;
+}
+
+.botaoHero:hover {
+    opacity: .9;
+}
+
+.secao {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 26px 24px 0;
+}
+
+.secaoTitulo {
+    font-family: var(--fonte-logo);
+    font-size: 1.35rem;
+    color: var(--texto);
+    margin-bottom: 14px;
+}
+
+.cursoCard, .vazio, .atalho, .numeroCard {
+    background: var(--superficie);
+    border: 1px solid var(--borda);
+    border-radius: 18px;
+}
+
+html[data-contraste="alto"] .cursoCard, html[data-contraste="alto"] .vazio, html[data-contraste="alto"] .atalho, html[data-contraste="alto"] .numeroCard {
+    border-width: 2px;
+}
+
+.cursoCard {
+    padding: 20px;
+    max-width: 640px;
+}
+
+.cursoCabecalho {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+
+.iconeCurso {
+    flex: none;
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: var(--superficie-destaque);
+    color: var(--acento);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cursoCategoria {
+    color: var(--texto-medio);
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.cursoTitulo {
+    font-family: var(--fonte-logo);
+    font-size: 1.15rem;
+    margin-top: 3px;
+}
+
+.proxima {
+    color: var(--texto-medio);
+    font-size: .9rem;
+    margin-top: 17px;
+    line-height: 1.4;
+}
+
+.progressoTopo {
+    display: flex;
+    justify-content: space-between;
+    margin: 14px 0 7px;
+    color: var(--texto-medio);
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.trilha {
+    height: 9px;
+    border-radius: 9px;
+    background: var(--superficie-suave);
+    overflow: hidden;
+}
+
+html[data-contraste="alto"] .trilha {
+    background: #333;
+}
+
+.preenchimento {
+    height: 100%;
+    border-radius: 9px;
+    background: var(--acento);
+    transition: width .3s ease;
+}
+
+.botaoContinuar {
+    margin-top: 20px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 13px;
+    border: none;
+    border-radius: 13px;
+    background: var(--acento);
+    color: var(--acento-texto);
+    font-weight: 600;
+}
+
+html[data-contraste="alto"] .botaoContinuar {
+    border: 2px solid #000;
+    outline: 1px solid #fff;
+}
+
+.vazio {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+    max-width: 640px;
+    color: var(--acento);
+}
+
+.vazioTitulo {
+    font-family: var(--fonte-logo);
+    font-size: 1.1rem;
+    color: var(--texto);
+}
+
+.ajuda {
+    color: var(--texto-suave);
+    font-size: .85rem;
+    line-height: 1.5;
+}
+
+.link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: none;
+    background: transparent;
+    color: var(--texto-medio);
+    font-weight: 600;
+    padding: 4px 0;
+}
+
+.numeros {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 640px;
+}
+
+.numeroCard {
+    padding: 16px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    text-align: center;
+    color: var(--acento);
+}
+
+.numero {
+    font-family: var(--fonte-logo);
+    font-size: 1.9rem;
+    color: var(--texto);
+}
+
+.numeroRotulo {
+    font-size: .8rem;
+    color: var(--texto-medio);
+}
+
+.atalhos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    max-width: 700px;
+}
+
+.atalho {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    text-align: left;
+    color: var(--acento);
+    width: 100%;
+}
+
+.atalho:hover {
+    background: var(--superficie-suave);
+}
+
+.atalhoTexto {
+    flex: 1;
+}
+
+.atalhoTitulo {
+    display: block;
+    font-family: var(--fonte-logo);
+    font-size: 1rem;
+    color: var(--texto);
+    margin-bottom: 3px;
+}
+
+@media (max-width: 480px) {
+
+    .titulo {
+        font-size: 1.8rem;
+    }
+
+    .numeroRotulo {
+        font-size: .7rem;
+    }
+}
